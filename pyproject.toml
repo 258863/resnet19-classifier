@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resnet19-classifier"
+version = "0.1.0"
+description = "Train, infer, and export a ResNet-19 image classifier from ImageFolder datasets."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "numpy",
+  "Pillow",
+  "torch",
+  "torchvision",
+]
+
+[project.optional-dependencies]
+onnx = [
+  "onnx",
+  "onnxruntime",
+]
+dev = [
+  "pytest",
+]
+
+[project.scripts]
+resnet19-classifier = "resnet19_classifier.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
